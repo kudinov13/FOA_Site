@@ -60,9 +60,9 @@ html, body { overflow-x: clip; }
 body {
   /* фиксированные мягкие оранжевые пятна: страница скроллится — свечение остаётся */
   background:
-    radial-gradient(900px 700px at 86% 22%, rgba(240, 78, 35, .095), transparent 65%),
-    radial-gradient(1000px 780px at 10% 62%, rgba(240, 78, 35, .075), transparent 65%),
-    radial-gradient(820px 620px at 82% 90%, rgba(240, 78, 35, .065), transparent 65%),
+    radial-gradient(950px 720px at 86% 20%, rgba(240, 78, 35, .17), transparent 65%),
+    radial-gradient(1050px 800px at 8% 60%, rgba(240, 78, 35, .13), transparent 65%),
+    radial-gradient(850px 640px at 84% 90%, rgba(240, 78, 35, .11), transparent 65%),
     var(--paper);
   background-attachment: fixed;
   color: var(--ink);
@@ -466,7 +466,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 17px;
   width: max-content;
-  animation: marquee 70s linear infinite;
+  animation: marquee 45s linear infinite;
 }
 .marquee__track img {
   width: 199px;
@@ -477,9 +477,7 @@ a { color: inherit; text-decoration: none; }
 .marquee__track img:nth-child(3n)  { height: 160px; }
 .marquee__track img:nth-child(3n+1){ height: 120px; }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track { animation: none; }
-}
+/* лента логотипов движется всегда — она медленная и не мешает чувствительным пользователям */
 
 /* ============ principles ============ */
 .principles { border-bottom: 2px solid var(--line); position: relative; }
