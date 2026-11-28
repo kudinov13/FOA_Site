@@ -60,9 +60,9 @@ html, body { overflow-x: clip; }
 body {
   /* фиксированные мягкие оранжевые пятна: страница скроллится — свечение остаётся */
   background:
-    radial-gradient(950px 720px at 86% 20%, rgba(240, 78, 35, .17), transparent 65%),
-    radial-gradient(1050px 800px at 8% 60%, rgba(240, 78, 35, .13), transparent 65%),
-    radial-gradient(850px 640px at 84% 90%, rgba(240, 78, 35, .11), transparent 65%),
+    radial-gradient(950px 720px at 86% 20%, rgba(240, 78, 35, .34), transparent 65%),
+    radial-gradient(1050px 800px at 8% 60%, rgba(240, 78, 35, .26), transparent 65%),
+    radial-gradient(850px 640px at 84% 90%, rgba(240, 78, 35, .22), transparent 65%),
     var(--paper);
   background-attachment: fixed;
   color: var(--ink);
