@@ -56,7 +56,6 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-html, body { overflow-x: clip; }
 /* фиксированные оранжевые пятна-свечения: слой прибит к экрану,
    страница скроллится — пятна не двигаются (работает везде, в т.ч. iOS) */
 body::before {
@@ -66,9 +65,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(560px 430px at 90% 16%, rgba(240, 78, 35, .34), transparent 65%),
-    radial-gradient(620px 470px at 4% 62%, rgba(240, 78, 35, .26), transparent 65%),
-    radial-gradient(500px 380px at 88% 92%, rgba(240, 78, 35, .22), transparent 65%);
+    radial-gradient(400px 310px at 90% 16%, rgba(240, 78, 35, .34), transparent 65%),
+    radial-gradient(440px 340px at 4% 62%, rgba(240, 78, 35, .26), transparent 65%),
+    radial-gradient(360px 280px at 88% 92%, rgba(240, 78, 35, .22), transparent 65%);
 }
 body {
   background: var(--paper);
