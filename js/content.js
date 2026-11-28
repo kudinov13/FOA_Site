@@ -72,6 +72,12 @@
       if (o.text) setText(el, o.text);
       applyStyles(el, o.styles);
     });
+    /* редактируемые фото: src подменяется из блока data-photo-key */
+    document.querySelectorAll('[data-photo-key]').forEach(function (img) {
+      if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src');
+      var o = overrides[img.dataset.photoKey];
+      if (o && o.text) img.src = o.text;
+    });
   }
 
   /* ---------- инлайн-редактор для админа ---------- */
@@ -211,13 +217,64 @@
       btns.push({ b: b, el: el });
     });
 
+    /* кнопки замены/сброса фото у блоков data-photo-key */
+    document.querySelectorAll('[data-photo-key]').forEach(function (img) {
+      var bc = document.createElement('button');
+      bc.className = 'foa-eb';
+      bc.textContent = '📷';
+      bc.title = 'Заменить фото';
+      bc.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var inp = document.createElement('input');
+        inp.type = 'file';
+        inp.accept = 'image/*';
+        inp.addEventListener('change', function () {
+          var f = inp.files[0];
+          if (!f) return;
+          var fd = new FormData();
+          fd.append('file', f);
+          bc.textContent = '…';
+          fetch('/api/photo-block/' + img.dataset.photoKey, { method: 'POST', body: fd })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              bc.textContent = '📷';
+              if (d.ok) {
+                overrides[img.dataset.photoKey] = { text: d.path };
+                img.src = d.path;
+              }
+            })
+            .catch(function () { bc.textContent = '📷'; });
+        });
+        inp.click();
+      });
+      document.body.appendChild(bc);
+      btns.push({ b: bc, el: img, off: 0 });
+
+      var br = document.createElement('button');
+      br.className = 'foa-eb';
+      br.textContent = '↺';
+      br.title = 'Вернуть исходное фото';
+      br.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        fetch('/api/content/' + encodeURIComponent(img.dataset.photoKey), { method: 'DELETE' })
+          .then(function () {
+            delete overrides[img.dataset.photoKey];
+            if (img.dataset.orig) img.src = img.dataset.orig;
+          });
+      });
+      document.body.appendChild(br);
+      btns.push({ b: br, el: img, off: 34 });
+    });
+
     window._foaPlace = function () {
       btns.forEach(function (x) {
         var r = x.el.getBoundingClientRect();
         if (!r.width && !r.height) { x.b.style.display = 'none'; return; }
         x.b.style.display = '';
         x.b.style.top = (r.top + window.scrollY - 4) + 'px';
-        x.b.style.left = Math.max(4, r.right + window.scrollX - 34) + 'px';
+        x.b.style.left = Math.max(4, r.right + window.scrollX - 34 - (x.off || 0)) + 'px';
       });
     };
     placeButtons();

@@ -483,6 +483,28 @@ def api_content_delete(key):
     return jsonify({'ok': True})
 
 
+@app.post('/api/photo-block/<key>')
+@require_admin
+def api_photo_block(key):
+    if not re.match(r'^[a-z0-9_]+$', key or '') or not key.endswith('_photo'):
+        return jsonify({'error': 'bad key'}), 400
+    f = request.files.get('file')
+    if not f or not f.filename:
+        return jsonify({'error': 'Нет файла'}), 400
+    try:
+        img = Image.open(f.stream)
+    except Exception:
+        return jsonify({'error': 'Не удалось прочитать изображение'}), 400
+    path = save_webp(img)
+    get_db().execute(
+        'INSERT INTO content_blocks (block_key, text, styles) VALUES (?,?,?) '
+        'ON CONFLICT(block_key) DO UPDATE SET text=excluded.text',
+        (key, path, '{}')
+    )
+    get_db().commit()
+    return jsonify({'ok': True, 'path': path})
+
+
 # ---------- чат-бот (GigaChat) ----------
 
 CHAT_LIMIT = 30
