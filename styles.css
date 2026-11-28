@@ -236,8 +236,8 @@ a { color: inherit; text-decoration: none; }
   width: 72%;
   height: 100%;
   z-index: 1;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 26%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%);
 }
 .hero__photo img {
   position: absolute;
@@ -245,7 +245,7 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: right center;
+  object-position: 65% center;
 }
 .hero__photo .hero__people { z-index: 1; }
 .hero__inner {
