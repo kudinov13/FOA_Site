@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=245">
+<link rel="stylesheet" href="styles.css?v=246">
 </head>
 <body>
 
@@ -100,6 +100,34 @@
   </div>
 </footer>
 
+<script>
+/* самолечение CSS: если стили не применились (обрыв сети, битый кэш) —
+   подгружаем таблицу заново с обходом кэша */
+(function(){
+  function cssAlive(){
+    try{
+      for(var i=0;i<document.styleSheets.length;i++){
+        var ss=document.styleSheets[i];
+        if(ss.href && ss.href.indexOf('styles.css')>-1){
+          try{ if(ss.cssRules && ss.cssRules.length>10) return true; }catch(e){}
+        }
+      }
+    }catch(e){}
+    return false;
+  }
+  var attempts=0;
+  function heal(){
+    if(cssAlive()||attempts>=4) return;
+    attempts++;
+    var l=document.createElement('link');
+    l.rel='stylesheet';
+    l.href='styles.css?r='+Date.now();
+    document.head.appendChild(l);
+    setTimeout(heal,2500);
+  }
+  setTimeout(heal,2000);
+})();
+</script>
 <script src="js/content.js?v=238" defer></script>
 <script src="js/store.js?v=226" defer></script>
 <script src="js/site.js?v=227" defer></script>
