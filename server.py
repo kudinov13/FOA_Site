@@ -384,6 +384,24 @@ def api_del_photo(pid):
     return jsonify({'ok': True, 'photos': photos, 'cover': cover})
 
 
+@app.post('/api/projects/<pid>/photos/reorder')
+@require_admin
+def api_reorder_photos(pid):
+    row = get_db().execute('SELECT * FROM projects WHERE id = ?', (pid,)).fetchone()
+    if not row:
+        return jsonify({'error': 'not found'}), 404
+    data = request.get_json(force=True, silent=True) or {}
+    photos = json.loads(row['photos'])
+    idx = int(data.get('index', -1))
+    j = idx + int(data.get('dir', 0))
+    if not (0 <= idx < len(photos)) or not (0 <= j < len(photos)):
+        return jsonify({'error': 'bad index'}), 400
+    photos[idx], photos[j] = photos[j], photos[idx]
+    get_db().execute('UPDATE projects SET photos = ? WHERE id = ?', (json.dumps(photos), pid))
+    get_db().commit()
+    return jsonify({'ok': True, 'photos': photos, 'cover': row['cover']})
+
+
 # ---------- заявки ----------
 
 @app.post('/api/leads')
