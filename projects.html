@@ -35,6 +35,22 @@
 <link rel="preload" href="fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* защита от старых service worker'ов: если на этом домене когда-либо
+   был зарегистрирован SW (прежний сайт), снимаем регистрации и чистим кэши */
+(function () {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function (registrations) {
+      registrations.forEach(function (registration) { registration.unregister() })
+    }).catch(function () {})
+  }
+  if ('caches' in window) {
+    caches.keys().then(function (keys) {
+      keys.forEach(function (key) { caches.delete(key) })
+    }).catch(function () {})
+  }
+})();
+</script>
 <link rel="stylesheet" href="styles.css?v=246">
 </head>
 <body>
